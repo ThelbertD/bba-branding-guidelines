@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coral Toothpaste — Fresh Mouth Science. Proven Effectiveness.</title>
+<meta name="description" content="Fluoride-free oral care powered by SilverSol® nano silver, fossilized above-sea coral calcium, and 70+ trace minerals. Safe for every member of the family — from age 2 to 92.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700;800;900&family=Roboto:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   Coral Toothpaste — Landing Page
+   Implements Brand Guidelines v1.0 (Coral_Toothpaste_Brand_Guidelines.html)
+   80 (black) / 15 (white) / 5 (coral blue) — strict palette discipline.
+   ============================================================ */
+
+:root {
+  --black:           #0a0a0a;
+  --black-light:     #111111;
+  --black-lighter:   #1a1a1a;
+  --accent:          #002F87;
+  --accent-dark:     #001B4F;
+  --accent-lighter:  #336EFF;
+  --accent-glow:     rgba(0,47,135,0.35);
+  --accent-hover:    rgba(0,47,135,0.25);
+  --accent-border:   rgba(0,47,135,0.15);
+  --accent-tint:     rgba(0,47,135,0.08);
+  --accent-subtle:   rgba(0,47,135,0.03);
+  --white:           #ffffff;
+  --white-90:        rgba(255,255,255,0.9);
+  --white-70:        rgba(255,255,255,0.7);
+  --white-50:        rgba(255,255,255,0.5);
+  --white-30:        rgba(255,255,255,0.3);
+  --white-15:        rgba(255,255,255,0.15);
+  --white-10:        rgba(255,255,255,0.1);
+  --white-05:        rgba(255,255,255,0.05);
+  --white-03:        rgba(255,255,255,0.03);
+
+  --font-display:    'Raleway', sans-serif;
+  --font-body:       'Roboto', sans-serif;
+  --font-mono:       'JetBrains Mono', monospace;
+
+  --ease-smooth:     cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring:     cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@property --shimmer-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+@keyframes shimmer-rotate { to { --shimmer-angle: 360deg; } }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body { background: var(--black); color: var(--white-70); font-family: var(--font-body); line-height: 1.6; overflow-x: hidden; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+::selection { background: rgba(0,47,135,0.3); color: var(--white); }
+
+body::before, body::after {
+  content: ''; position: fixed; width: 600px; height: 600px;
+  border-radius: 50%; filter: blur(120px); pointer-events: none; z-index: 0;
+}
+body::before { top: -200px; left: -200px; background: rgba(0,47,135,0.18); }
+body::after  { bottom: -200px; right: -200px; background: rgba(51,110,255,0.12); }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 80px; position: relative; z-index: 1; }
+section { padding: 120px 0; position: relative; z-index: 1; }
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 11px; font-weight: 400;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--accent-lighter);
+  margin-bottom: 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-label::before {
+  content: ''; width: 28px; height: 1px;
+  background: var(--accent-lighter); opacity: 0.6;
+}
+
+.page-title {
+  font-family: var(--font-display); font-weight: 900;
+  font-size: clamp(40px, 5vw, 64px);
+  letter-spacing: -2px; line-height: 1.05;
+  margin-bottom: 16px;
+  background: linear-gradient(180deg, var(--white) 0%, var(--white-70) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.accent-line {
+  font-style: normal;
+  background: linear-gradient(135deg, #336EFF 0%, #002F87 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+.subtitle {
+  font-size: 17px;
+  color: var(--white-50);
+  max-width: 620px;
+  margin-bottom: 64px;
+  line-height: 1.7;
+}
+
+:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(0,47,135,0.15); border-color: var(--accent-lighter); }
+
+/* ============================================================
+   NAV (p08)
+   ============================================================ */
+.nav {
+  position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 4px;
+  padding: 8px 8px 8px 24px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 60px;
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+  z-index: 100;
+  max-width: calc(100vw - 32px);
+}
+.nav-brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--font-display); font-weight: 900;
+  font-size: 15px; color: var(--white);
+  letter-spacing: -0.3px;
+  margin-right: 16px;
+}
+.nav-brand-mark { width: 24px; height: 24px; flex-shrink: 0; }
+.nav-link {
+  color: var(--white-50);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px; letter-spacing: 0.3px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+.nav-link:hover { color: var(--white); background: var(--white-05); }
+.nav-cta {
+  position: relative;
+  display: inline-flex; align-items: center;
+  padding: 10px 22px;
+  background: rgba(10,10,10,0.8); color: var(--white);
+  font-family: var(--font-body); font-size: 13px; font-weight: 600;
+  border: none; border-radius: 50px;
+  margin-left: 12px; z-index: 1; letter-spacing: 0.3px;
+}
+.nav-cta::before {
+  content: ''; position: absolute; inset: -1.5px;
+  border-radius: 52px;
+  background: conic-gradient(from var(--shimmer-angle, 0deg), transparent 0%, var(--accent-lighter) 10%, transparent 20%);
+  z-index: -2; animation: shimmer-rotate 3s linear infinite;
+}
+.nav-cta::after {
+  content: ''; position: absolute; inset: 0;
+  border-radius: 50px; background: rgba(10,10,10,0.9); z-index: -1;
+}
+
+/* ============================================================
+   BUTTONS (p06)
+   ============================================================ */
+.btn-primary {
+  position: relative;
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 16px 28px 16px 36px;
+  font-family: var(--font-body); font-size: 15px; font-weight: 600;
+  color: var(--white);
+  background: rgba(10,10,10,0.8);
+  border: none; border-radius: 60px;
+  z-index: 1; letter-spacing: 0.3px;
+}
+.btn-primary::before {
+  content: ''; position: absolute; inset: -2px;
+  border-radius: 62px;
+  background: conic-gradient(from var(--shimmer-angle, 0deg), transparent 0%, var(--accent-lighter) 10%, transparent 20%);
+  z-index: -2; animation: shimmer-rotate 3s linear infinite;
+}
+.btn-primary::after {
+  content: ''; position: absolute; inset: 0;
+  border-radius: 60px; background: rgba(10,10,10,0.9); z-index: -1;
+}
+.btn-primary .arrow {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px;
+  border-radius: 50%; background: var(--accent); color: var(--white);
+  font-size: 14px;
+  box-shadow: 0 0 16px var(--accent-glow);
+}
+
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px;
+  font-family: var(--font-body); font-size: 14px; font-weight: 500;
+  color: var(--white-70);
+  background: var(--white-05); border: 1px solid var(--white-10);
+  border-radius: 12px; backdrop-filter: blur(12px);
+  transition: all 0.3s var(--ease-smooth);
+}
+.btn-secondary:hover { background: var(--white-10); border-color: var(--white-15); color: var(--white); }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 12px 4px;
+  font-family: var(--font-body); font-size: 14px; font-weight: 500;
+  color: var(--white-50);
+  background: none; border: none;
+  transition: color 0.3s ease;
+}
+.btn-ghost:hover { color: var(--white); }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  min-height: 100vh;
+  padding: 160px 0 120px;
+  background: radial-gradient(ellipse at 50% 35%, rgba(0,47,135,0.18) 0%, transparent 60%);
+  display: flex; align-items: center;
+  position: relative;
+}
+.hero-inner { display: flex; flex-direction: column; align-items: flex-start; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 3px; color: var(--accent-lighter);
+  padding: 8px 20px;
+  border: 1px solid var(--accent-border); border-radius: 100px;
+  text-transform: uppercase; background: var(--accent-tint);
+  margin-bottom: 40px;
+}
+.hero-badge .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent-lighter);
+  box-shadow: 0 0 8px var(--accent-glow);
+  animation: pulse 2s ease-in-out infinite;
+}
+.hero-logo { width: 96px; height: 96px; margin-bottom: 40px; filter: drop-shadow(0 0 40px rgba(0,47,135,0.4)); }
+.hero-title {
+  font-family: var(--font-display); font-weight: 900;
+  font-size: clamp(48px, 7vw, 88px);
+  line-height: 0.98; letter-spacing: -3px;
+  margin-bottom: 24px; max-width: 920px;
+  background: linear-gradient(180deg, var(--white) 0%, var(--white-70) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-sub {
+  font-size: 18px; color: var(--white-50);
+  max-width: 560px; line-height: 1.7;
+  margin-bottom: 48px;
+}
+.hero-ctas { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 72px; }
+
+.hero-strip {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+  padding-top: 40px;
+  border-top: 1px solid var(--white-10);
+  max-width: 720px; width: 100%;
+}
+.hero-strip-value {
+  font-family: var(--font-display); font-weight: 900;
+  font-size: 32px;
+  color: var(--accent-lighter);
+  letter-spacing: -1px; line-height: 1;
+  margin-bottom: 8px;
+}
+.hero-strip-label {
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--white-50);
+}
+
+/* ============================================================
+   GLASS CARDS (p07)
+   ============================================================ */
+.card-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+.glass-card {
+  position: relative;
+  padding: 32px;
+  background: var(--white-05);
+  border: 1px solid var(--white-10);
+  border-radius: 20px;
+  backdrop-filter: blur(16px);
+  transition: all 0.4s var(--ease-smooth);
+  overflow: hidden;
+}
+.glass-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--white-15), transparent);
+}
+.glass-card:hover {
+  border-color: var(--accent-hover);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+  transform: translateY(-3px);
+}
+
+.card-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent-border), var(--accent-subtle));
+  border: 1px solid var(--accent-border);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 20px;
+  font-size: 18px; color: var(--accent-lighter);
+  transition: all 0.3s ease;
+}
+.card-icon svg { width: 22px; height: 22px; stroke: var(--accent-lighter); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.glass-card:hover .card-icon { box-shadow: 0 0 16px var(--accent-hover); }
+
+.card-title { font-family: var(--font-display); font-weight: 700; font-size: 18px; color: var(--white); margin-bottom: 8px; letter-spacing: -0.2px; }
+.card-desc  { font-size: 14px; color: var(--white-50); line-height: 1.6; margin-bottom: 20px; }
+.card-tag   {
+  display: inline-block;
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--accent-lighter);
+  padding: 6px 12px;
+  background: var(--accent-tint);
+  border: 1px solid var(--accent-border);
+  border-radius: 6px;
+}
+
+/* ============================================================
+   METRIC CARDS (p07)
+   ============================================================ */
+.metric-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.metric-card {
+  padding: 28px 24px;
+  background: var(--white-05);
+  border: 1px solid var(--white-05);
+  border-radius: 16px;
+  transition: all 0.3s var(--ease-smooth);
+}
+.metric-card:hover { border-color: var(--accent-border); }
+.metric-value {
+  font-family: var(--font-display); font-weight: 900;
+  font-size: 40px;
+  color: var(--accent-lighter);
+  letter-spacing: -1px; line-height: 1;
+  margin-bottom: 8px;
+}
+.metric-label { font-size: 12px; color: var(--white-30); letter-spacing: 0.3px; }
+
+/* ============================================================
+   TESTIMONIAL (p09)
+   ============================================================ */
+.testimonial-frame { display: flex; justify-content: center; }
+.testimonial-card {
+  padding: 36px;
+  background: var(--white-05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  max-width: 720px; width: 100%;
+  backdrop-filter: blur(16px);
+  transition: all 0.3s var(--ease-smooth);
+  position: relative;
+}
+.testimonial-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--white-15), transparent);
+}
+.testimonial-card:hover { border-color: rgba(0,47,135,0.2); }
+.testimonial-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; flex-wrap: wrap; gap: 16px; }
+.testimonial-author { display: flex; align-items: center; gap: 14px; }
+.testimonial-avatar {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(135deg, rgba(0,47,135,0.3), rgba(0,47,135,0.1));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 900; font-size: 16px;
+  color: var(--accent-lighter);
+  border: 1px solid rgba(0,47,135,0.25);
+}
+.testimonial-name { font-weight: 600; font-size: 15px; color: var(--white); }
+.testimonial-role { font-size: 12px; color: var(--white-30); margin-top: 2px; }
+.testimonial-stars { display: flex; gap: 3px; color: var(--accent-lighter); font-size: 16px; }
+.testimonial-quote {
+  font-size: 18px; color: var(--white-70); line-height: 1.7;
+  margin-bottom: 28px; font-style: italic;
+  padding-left: 16px;
+  border-left: 2px solid rgba(0,47,135,0.35);
+}
+.testimonial-metrics {
+  display: flex; gap: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--white-05);
+  flex-wrap: wrap;
+}
+.testimonial-metric-value { font-family: var(--font-display); font-size: 30px; font-weight: 900; color: var(--accent-lighter); letter-spacing: -1px; }
+.testimonial-metric-label { font-size: 11px; color: var(--white-30); margin-top: 2px; letter-spacing: 0.3px; }
+
+/* ============================================================
+   DATA VIZ (p20)
+   ============================================================ */
+.data-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+
+.chart-card {
+  padding: 32px;
+  background: var(--white-05);
+  border: 1px solid var(--white-10);
+  border-radius: 20px;
+  position: relative;
+}
+.chart-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--white-15), transparent);
+  border-radius: 20px 20px 0 0;
+}
+.chart-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 32px; }
+.chart-title { font-family: var(--font-display); font-weight: 700; font-size: 18px; color: var(--white); }
+.chart-context { font-size: 12px; color: var(--white-30); margin-top: 4px; }
+.chart-meta {
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 2px; color: var(--accent-lighter);
+  text-transform: uppercase;
+  padding: 6px 12px;
+  background: var(--accent-tint);
+  border: 1px solid var(--accent-border);
+  border-radius: 6px;
+}
+.bar-chart { display: flex; align-items: flex-end; gap: 12px; height: 200px; padding: 0 8px; }
+.bar {
+  flex: 1;
+  background: linear-gradient(180deg, var(--accent-lighter), rgba(0,47,135,0.7));
+  border-radius: 6px 6px 0 0;
+  min-height: 20px;
+  transition: all 0.3s ease;
+}
+.bar.muted { background: var(--white-15); }
+.bar-chart-x { display: flex; justify-content: space-between; margin-top: 12px; padding: 0 8px; }
+.bar-chart-x span { flex: 1; text-align: center; font-family: var(--font-mono); font-size: 9px; color: var(--white-30); letter-spacing: 1px; }
+
+.metric-stack { display: flex; flex-direction: column; gap: 12px; }
+.metric-mini {
+  padding: 20px;
+  background: var(--white-03);
+  border: 1px solid var(--white-05);
+  border-radius: 14px;
+  transition: all 0.3s ease;
+}
+.metric-mini:hover { border-color: var(--accent-border); }
+.metric-mini-value { font-family: var(--font-display); font-weight: 900; font-size: 28px; color: var(--accent-lighter); letter-spacing: -1px; line-height: 1; }
+.metric-mini-label { font-size: 11px; color: var(--white-30); margin-top: 6px; letter-spacing: 0.3px; }
+
+/* ============================================================
+   FORMS (p19)
+   ============================================================ */
+.form-card {
+  padding: 48px;
+  background: var(--white-05);
+  border: 1px solid var(--white-10);
+  border-radius: 24px;
+  backdrop-filter: blur(16px);
+  position: relative;
+  overflow: hidden;
+}
+.form-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--white-15), transparent);
+}
+.form-row { display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+.form-input {
+  flex: 1; min-width: 240px;
+  padding: 14px 16px;
+  background: var(--white-05);
+  border: 1px solid var(--white-10);
+  border-radius: 12px;
+  color: var(--white);
+  font-family: var(--font-body); font-size: 14px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+.form-input::placeholder { color: var(--white-30); }
+.form-input:focus {
+  border-color: var(--accent-lighter);
+  box-shadow: 0 0 0 3px rgba(0,47,135,0.15);
+}
+.form-extras { display: flex; flex-direction: column; gap: 14px; margin-top: 24px; }
+.form-checkbox-row { display: flex; gap: 12px; align-items: center; }
+.form-checkbox {
+  width: 20px; height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid var(--white-30);
+  background: var(--white-03);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+.form-checkbox.checked {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+.form-checkbox.checked::after {
+  content: '';
+  width: 10px; height: 6px;
+  border-left: 2px solid white;
+  border-bottom: 2px solid white;
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+.form-toggle-row { display: flex; align-items: center; gap: 14px; }
+.form-toggle {
+  width: 42px; height: 24px;
+  border-radius: 12px;
+  background: var(--white-10);
+  position: relative;
+  border: none;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+.form-toggle.on {
+  background: var(--accent-lighter);
+  box-shadow: 0 0 12px rgba(51,110,255,0.4);
+}
+.form-toggle-knob {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: white;
+  position: absolute; top: 3px; left: 3px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  transition: all 0.2s ease;
+}
+.form-toggle.on .form-toggle-knob { left: 21px; }
+.form-pref-text { font-size: 13px; color: var(--white-70); }
+
+/* ============================================================
+   CLOSING (p21)
+   ============================================================ */
+.closing {
+  min-height: 90vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 50%, rgba(0,47,135,0.15) 0%, transparent 60%);
+}
+.closing-icon { width: 100px; height: 100px; margin-bottom: 48px; filter: drop-shadow(0 0 40px rgba(0,47,135,0.5)); }
+.closing-tagline {
+  font-family: var(--font-display); font-weight: 900;
+  font-size: clamp(40px, 6vw, 72px);
+  letter-spacing: -2px; line-height: 1.05;
+  margin-bottom: 24px;
+  background: linear-gradient(180deg, var(--white) 0%, var(--white-50) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  max-width: 800px;
+}
+.closing-line { width: 60px; height: 2px; background: var(--accent-lighter); margin: 32px auto; }
+.closing-sub {
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 4px; text-transform: uppercase;
+  color: var(--white-30);
+  margin-bottom: 48px;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer { border-top: 1px solid var(--white-10); padding: 48px 0; position: relative; z-index: 1; }
+.footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+.footer-brand { display: flex; align-items: center; gap: 10px; }
+.footer-brand-mark { width: 24px; height: 24px; }
+.footer-word { font-family: var(--font-display); font-weight: 900; font-size: 14px; color: var(--white); letter-spacing: -0.3px; }
+.footer-links { display: flex; gap: 24px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; }
+.footer-links a { color: var(--white-50); transition: color 0.3s ease; }
+.footer-links a:hover { color: var(--white); }
+.footer-copy { font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px; color: var(--white-30); text-transform: uppercase; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 900px) {
+  .container { padding: 0 40px; }
+  .nav { padding: 8px 8px 8px 18px; }
+  .card-row, .metric-row { grid-template-columns: repeat(2, 1fr); }
+  .data-grid { grid-template-columns: 1fr; }
+  .hero { padding: 130px 0 80px; }
+  .hero-strip { gap: 24px; }
+  section { padding: 80px 0; }
+}
+@media (max-width: 640px) {
+  .container { padding: 0 24px; }
+  .nav { gap: 2px; padding: 6px 6px 6px 14px; }
+  .nav-brand { margin-right: 8px; font-size: 13px; }
+  .nav-link { padding: 6px 8px; font-size: 12px; }
+  .nav-cta { padding: 8px 14px; font-size: 12px; }
+  .card-row, .metric-row { grid-template-columns: 1fr; }
+  .hero-strip { grid-template-columns: 1fr; }
+  .form-card { padding: 28px; }
+  .testimonial-card { padding: 28px; }
+  .footer-inner { flex-direction: column; text-align: center; }
+}
+@media (max-width: 460px) {
+  .nav-link.hide-mobile { display: none; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ═════════════════════ NAV ═════════════════════ -->
+<nav class="nav">
+  <a class="nav-brand" href="#">
+    <span class="nav-brand-mark">
+      <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" width="24" height="24">
+        <defs><linearGradient id="navLogo" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#336EFF"/><stop offset="100%" stop-color="#002F87"/></linearGradient></defs>
+        <rect x="12" y="12" width="96" height="96" rx="24" fill="url(#navLogo)"/>
+        <path d="M60 32 C 48 44, 44 56, 44 66 C 44 78, 52 86, 60 86 C 68 86, 76 78, 76 66 C 76 56, 72 44, 60 32 Z" fill="#fff"/>
+        <circle cx="60" cy="66" r="6" fill="url(#navLogo)"/>
+      </svg>
+    </span>
+    CORAL
+  </a>
+  <a class="nav-link" href="#actives">Science</a>
+  <a class="nav-link hide-mobile" href="#metrics">Ingredients</a>
+  <a class="nav-link hide-mobile" href="#reviews">Reviews</a>
+  <a class="nav-link" href="#newsletter">Subscribe</a>
+  <a class="nav-cta" href="#closing">Shop Now</a>
+</nav>
+
+<!-- ═════════════════════ HERO ═════════════════════ -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-badge"><span class="dot"></span> Fresh Mouth Science · v1.0</div>
+    <div class="hero-logo">
+      <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" width="96" height="96">
+        <defs><linearGradient id="heroLogo" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#336EFF"/><stop offset="100%" stop-color="#002F87"/></linearGradient></defs>
+        <rect x="12" y="12" width="96" height="96" rx="24" fill="url(#heroLogo)"/>
+        <path d="M60 32 C 48 44, 44 56, 44 66 C 44 78, 52 86, 60 86 C 68 86, 76 78, 76 66 C 76 56, 72 44, 60 32 Z" fill="#fff"/>
+        <circle cx="60" cy="66" r="6" fill="url(#heroLogo)"/>
+      </svg>
+    </div>
+    <h1 class="hero-title">Fresh mouth science.<br><em class="accent-line">Proven effectiveness.</em></h1>
+    <p class="hero-sub">
+      Fluoride-free oral care formulated with SilverSol® nano silver, fossilized above-sea coral calcium, and 70+ trace minerals. Clean chemistry, clinically proven — safe for every member of the family, from age 2 to 92.
+    </p>
+    <div class="hero-ctas">
+      <button class="btn-secondary">Shop Collection</button>
+      <button class="btn-ghost">Read the science &rarr;</button>
+    </div>
+    <div class="hero-strip">
+      <div>
+        <div class="hero-strip-value">99.99%</div>
+        <div class="hero-strip-label">Germ Protection · Lab Verified</div>
+      </div>
+      <div>
+        <div class="hero-strip-value">70+</div>
+        <div class="hero-strip-label">Trace Minerals · Per Brush</div>
+      </div>
+      <div>
+        <div class="hero-strip-value">Age 2-92</div>
+        <div class="hero-strip-label">Family-Safe Formula</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════ ACTIVES ═════════════════════ -->
+<section id="actives">
+  <div class="container">
+    <div class="section-label">Three Proven Actives</div>
+    <h2 class="page-title">Nature's science,<br><em class="accent-line">in every brush.</em></h2>
+    <p class="subtitle">Every ingredient earns its place. No filler chemistry, no marketing-led additions — only actives backed by published research and clinical validation.</p>
+
+    <div class="card-row">
+
+      <article class="glass-card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 3 C 8 7, 6 11, 6 14 C 6 18, 8 21, 12 21 C 16 21, 18 18, 18 14 C 18 11, 16 7, 12 3 Z"/></svg>
+        </div>
+        <h3 class="card-title">Ocean-Sourced Calcium</h3>
+        <p class="card-desc">Fossilized above-sea coral calcium delivers over 70 trace minerals in every brush — strengthens and remineralizes enamel naturally over time.</p>
+        <span class="card-tag">70+ Trace Minerals</span>
+      </article>
+
+      <article class="glass-card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 12 L11 14 L15 10"/></svg>
+        </div>
+        <h3 class="card-title">SilverSol® Nano Silver</h3>
+        <p class="card-desc">Clinically validated antimicrobial that defends against bacteria, viruses and fungi — without disrupting the oral microbiome balance.</p>
+        <span class="card-tag">EPA Registered</span>
+      </article>
+
+      <article class="glass-card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2 L14 8 L20 8 L15 12 L17 18 L12 14 L7 18 L9 12 L4 8 L10 8 Z"/></svg>
+        </div>
+        <h3 class="card-title">Xylitol + Mint</h3>
+        <p class="card-desc">Birch-derived xylitol is clinically shown to reduce cavity-causing bacteria by 75%. Cool mint leaves the mouth genuinely fresh, never artificially sweet.</p>
+        <span class="card-tag">Non-GMO</span>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════ METRICS ═════════════════════ -->
+<section id="metrics">
+  <div class="container">
+    <div class="section-label">Measured Outcomes</div>
+    <h2 class="page-title">The numbers behind <em class="accent-line">the ritual.</em></h2>
+    <p class="subtitle">Clinical data, lab verification, and customer outcomes — every claim on the label is backed by a number we can defend.</p>
+
+    <div class="metric-row">
+      <div class="metric-card"><div class="metric-value">99.99%</div><div class="metric-label">Germ protection, lab-verified</div></div>
+      <div class="metric-card"><div class="metric-value">75%</div><div class="metric-label">Reduction in cavity bacteria</div></div>
+      <div class="metric-card"><div class="metric-value">0</div><div class="metric-label">Fluoride · SLS · Parabens</div></div>
+      <div class="metric-card"><div class="metric-value">30 days</div><div class="metric-label">Satisfaction guarantee</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════ TESTIMONIAL ═════════════════════ -->
+<section id="reviews">
+  <div class="container">
+    <div class="section-label">What Families Say</div>
+    <h2 class="page-title">Loved by parents,<br><em class="accent-line">approved by dentists.</em></h2>
+    <p class="subtitle">From a single tube to 128,000 households — the same review, again and again.</p>
+
+    <div class="testimonial-frame">
+      <div class="testimonial-card">
+        <div class="testimonial-header">
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">AR</div>
+            <div>
+              <div class="testimonial-name">Alicia R.</div>
+              <div class="testimonial-role">Mom of three · verified buyer</div>
+            </div>
+          </div>
+          <div class="testimonial-stars">★★★★★</div>
+        </div>
+        <p class="testimonial-quote">
+          Switching my whole family to Coral was the easiest wellness decision we've made. No fluoride, no SLS, and my kids actually ask to brush. Our dentist noticed less plaque at our last visit.
+        </p>
+        <div class="testimonial-metrics">
+          <div><div class="testimonial-metric-value">4 mo</div><div class="testimonial-metric-label">Using Coral</div></div>
+          <div><div class="testimonial-metric-value">-60%</div><div class="testimonial-metric-label">Plaque observed</div></div>
+          <div><div class="testimonial-metric-value">0</div><div class="testimonial-metric-label">New cavities</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════ DATA VIZ ═════════════════════ -->
+<section id="data">
+  <div class="container">
+    <div class="section-label">Our Story In Data</div>
+    <h2 class="page-title">From a single tube to <em class="accent-line">households nationwide.</em></h2>
+    <p class="subtitle">A quiet launch. A loud response. Q1 2026 was Coral's tipping point — driven entirely by word of mouth.</p>
+
+    <div class="data-grid">
+
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Monthly growth · units shipped</div>
+            <div class="chart-context">Q1 2026 — household SKU</div>
+          </div>
+          <div class="chart-meta">+224%</div>
+        </div>
+        <div class="bar-chart">
+          <div class="bar" style="height: 24%;"></div>
+          <div class="bar" style="height: 38%;"></div>
+          <div class="bar" style="height: 42%;"></div>
+          <div class="bar" style="height: 56%;"></div>
+          <div class="bar" style="height: 61%;"></div>
+          <div class="bar" style="height: 73%;"></div>
+          <div class="bar" style="height: 82%;"></div>
+          <div class="bar" style="height: 96%;"></div>
+        </div>
+        <div class="bar-chart-x">
+          <span>JAN</span><span>FEB</span><span>MAR</span><span>APR</span>
+          <span>MAY</span><span>JUN</span><span>JUL</span><span>AUG</span>
+        </div>
+      </div>
+
+      <div class="metric-stack">
+        <div class="metric-mini"><div class="metric-mini-value">128K</div><div class="metric-mini-label">Units shipped</div></div>
+        <div class="metric-mini"><div class="metric-mini-value">4.92</div><div class="metric-mini-label">Avg. rating · 14,203 reviews</div></div>
+        <div class="metric-mini"><div class="metric-mini-value">37%</div><div class="metric-mini-label">Subscribe &amp; save rate</div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════ NEWSLETTER FORM ═════════════════════ -->
+<section id="newsletter">
+  <div class="container">
+    <div class="section-label">Stay In The Loop</div>
+    <h2 class="page-title">Get the <em class="accent-line">Coral newsletter.</em></h2>
+    <p class="subtitle">Monthly drops on oral-care science, new SKU launches, and subscriber-only discounts. No spam — ever.</p>
+
+    <div class="form-card">
+      <div class="form-row">
+        <input class="form-input" type="email" placeholder="your@email.com" aria-label="Email address">
+        <button class="btn-secondary">Subscribe</button>
+      </div>
+      <div class="form-extras">
+        <div class="form-toggle-row">
+          <button class="form-toggle on" aria-pressed="true"><span class="form-toggle-knob"></span></button>
+          <span class="form-pref-text">Notify me about new SKU launches</span>
+        </div>
+        <div class="form-checkbox-row">
+          <div class="form-checkbox checked" role="checkbox" aria-checked="true" tabindex="0"></div>
+          <span class="form-pref-text">Send me lab updates and clinical reports</span>
+        </div>
+        <div class="form-checkbox-row">
+          <div class="form-checkbox" role="checkbox" aria-checked="false" tabindex="0"></div>
+          <span class="form-pref-text">I agree to the Privacy Policy and Terms of Use</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════ CLOSING / FINAL CTA ═════════════════════ -->
+<section id="closing" class="closing">
+  <div class="container" style="display:flex; flex-direction:column; align-items:center;">
+    <svg class="closing-icon" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="closeLogo" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#336EFF"/><stop offset="100%" stop-color="#002F87"/></linearGradient></defs>
+      <rect x="12" y="12" width="96" height="96" rx="24" fill="url(#closeLogo)"/>
+      <path d="M60 32 C 48 44, 44 56, 44 66 C 44 78, 52 86, 60 86 C 68 86, 76 78, 76 66 C 76 56, 72 44, 60 32 Z" fill="#fff"/>
+      <circle cx="60" cy="66" r="6" fill="url(#closeLogo)"/>
+    </svg>
+    <h2 class="closing-tagline">Nature's science.<br>Daily ritual.</h2>
+    <div class="closing-line"></div>
+    <div class="closing-sub">Begin Your Coral Ritual · Free shipping over $40</div>
+
+    <button class="btn-primary">Start your fresh-mouth ritual <span class="arrow">&rarr;</span></button>
+  </div>
+</section>
+
+<!-- ═════════════════════ FOOTER ═════════════════════ -->
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="footer-brand-mark">
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" width="24" height="24">
+          <defs><linearGradient id="footLogo" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#336EFF"/><stop offset="100%" stop-color="#002F87"/></linearGradient></defs>
+          <rect x="12" y="12" width="96" height="96" rx="24" fill="url(#footLogo)"/>
+          <path d="M60 32 C 48 44, 44 56, 44 66 C 44 78, 52 86, 60 86 C 68 86, 76 78, 76 66 C 76 56, 72 44, 60 32 Z" fill="#fff"/>
+          <circle cx="60" cy="66" r="6" fill="url(#footLogo)"/>
+        </svg>
+      </span>
+      <span class="footer-word">CORAL</span>
+    </div>
+    <div class="footer-links">
+      <a href="#actives">Science</a>
+      <a href="#metrics">Ingredients</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#newsletter">Subscribe</a>
+    </div>
+    <div class="footer-copy">© 2026 Coral LLC</div>
+  </div>
+</footer>
+
+</body>
+</html>
